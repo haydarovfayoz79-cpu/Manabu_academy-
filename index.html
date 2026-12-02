@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Learn Japanese step by step with kana, vocabulary, quizzes and XP.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>CEFR AI Academy — Japanese</title>
+  <style>
+    :root{--bg:#101827;--panel:#1b2739;--panel2:#24344b;--text:#f4f7ff;--muted:#adbad0;--mint:#79e2b2;--blue:#9bb7ff;--line:#ffffff17}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif}
+    header{padding:24px 18px 20px;background:linear-gradient(135deg,#253b66,#663c71);border-radius:0 0 26px 26px}
+    .brand{font-size:12px;font-weight:850;letter-spacing:1.3px;color:#a5f3cf}h1{font-size:27px;line-height:1.15;margin:10px 0}h2{font-size:20px;margin:16px 0 10px}h3{margin:8px 0}
+    p{line-height:1.55}.muted{color:var(--muted);font-size:14px}.stats{display:flex;gap:9px;margin-top:18px}.stat{flex:1;background:#ffffff15;padding:11px;border-radius:14px;min-width:0}.stat span{display:block;font-size:12px;color:#d6deef}.stat b{display:block;font-size:20px;margin-top:4px}
+    main{max-width:720px;margin:auto;padding:16px 16px 96px}.card{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:18px;margin:11px 0}.row{display:flex;align-items:center;gap:12px}.grow{flex:1;min-width:0}.emoji{font-size:28px}
+    button{border:0;border-radius:12px;padding:12px 14px;background:var(--mint);color:#10251d;font-weight:750;font-size:14px;cursor:pointer}button.secondary,button.answer{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.answer{display:block;width:100%;text-align:left;margin:8px 0}button:disabled{opacity:.55}
+    .hidden{display:none!important}.progress{height:8px;border-radius:9px;background:#36445b;overflow:hidden}.progress span{height:100%;display:block;background:var(--mint);width:0}
+    nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#172235;border-top:1px solid var(--line);padding:8px 4px max(8px,env(safe-area-inset-bottom))}
+    nav button{background:transparent;color:var(--muted);padding:8px 9px;line-height:1.45}nav button.active{color:var(--mint);background:#29394e}
+    .kana-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:12px 0}.kana{background:var(--panel2);border-radius:12px;text-align:center;padding:9px 3px}.kana strong{display:block;font-size:23px}.kana small{color:var(--muted)}
+    .tag{display:inline-block;padding:5px 9px;border-radius:99px;background:#30435c;color:#dce7ff;font-size:12px;font-weight:700}.notice{color:var(--mint);font-weight:700;white-space:pre-line}.big-kana{text-align:center;font-size:64px;margin:18px 0 4px}.word{font-size:28px;font-weight:800}.line{height:1px;background:var(--line);margin:14px 0}footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+    @media(min-width:600px){header{padding:30px calc((100% - 680px)/2) 22px}main{padding-top:22px}.kana-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">✦ CEFR AI ACADEMY</div>
+  <h1>Start your Japanese journey 🇯🇵</h1>
+  <p class="muted">Learn kana, useful words and simple phrases — one step at a time.</p>
+  <div class="stats">
+    <div class="stat"><span>Total XP</span><b id="xp">0 ⭐</b></div>
+    <div class="stat"><span>Rank</span><b id="rank">Newbie 🌱</b></div>
+    <div class="stat"><span>Lessons</span><b id="completed">0/4</b></div>
+  </div>
+</header>
+<main>
+  <section id="home">
+    <h2>Today's learning</h2>
+    <div class="card">
+      <div class="row"><div class="emoji">🎯</div><div class="grow"><b>Your daily goal</b><p class="muted">Earn 30 XP today by studying and taking quizzes.</p></div></div>
+      <div class="progress"><span id="dailyBar"></span></div><p class="muted" id="dailyText">0 / 30 XP earned in this session</p>
+      <button onclick="show('lessons')">Continue learning →</button>
+    </div>
+    <h2>Learning paths</h2>
+    <div class="card row"><div class="emoji">あ</div><div class="grow"><b>Hiragana</b><p class="muted">Learn the first Japanese writing system.</p></div><button onclick="show('kana')">Open</button></div>
+    <div class="card row"><div class="emoji">📘</div><div class="grow"><b>Beginner lessons</b><p class="muted">Greetings, self-introduction and numbers.</p></div><button onclick="show('lessons')">Open</button></div>
+    <div class="card row"><div class="emoji">🧠</div><div class="grow"><b>Quick quiz</b><p class="muted">Check what you remember.</p></div><button onclick="startQuiz()">Play</button></div>
+  </section>
+
+  <section id="kana" class="hidden">
+    <button class="secondary" onclick="show('home')">← Home</button>
+    <h2>ひらがな — Hiragana</h2><p class="muted">Tap a character to hear its approximate pronunciation where speech is supported.</p>
+    <div class="kana-grid" id="kanaGrid"></div>
+    <div class="card"><b>Study tip</b><p class="muted">Learn a few characters at a time. The pronunciation button uses your device's speech feature if Japanese voices are available.</p></div>
+  </section>
+
+  <section id="lessons" class="hidden">
+    <button class="secondary" onclick="show('home')">← Home</button>
+    <h2>Beginner Japanese</h2><p class="muted">Starter course · roughly introductory level, not an official JLPT assessment.</p>
+    <div id="lessonList"></div>
+  </section>
+
+  <section id="lesson" class="hidden">
+    <button class="secondary" onclick="show('lessons')">← Lessons</button>
+    <div class="card"><span class="tag" id="lessonTag">STARTER</span><h2 id="lessonTitle"></h2><div id="lessonBody"></div><div class="line"></div><button id="completeBtn" onclick="completeLesson()">Mark lesson complete · +15 XP</button><p id="lessonMessage" class="notice"></p></div>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <button class="secondary" onclick="show('home')">← Home</button><h2>Quick quiz</h2>
+    <div class="card"><p class="muted" id="qCount"></p><h2 id="question"></h2><div id="answers"></div><p id="feedback"></p><button id="nextBtn" class="hidden" onclick="nextQuestion()">Next →</button></div>
+  </section>
+
+  <section id="profile" class="hidden">
+    <h2>Your progress</h2><div class="card"><p class="muted">Total experience</p><h1 id="profileXP">0 XP</h1><p id="profileRank">Newbie 🌱</p><div class="progress"><span id="profileBar"></span></div></div>
+    <div class="card"><b>Achievements</b><p id="achievement" class="muted">🌱 Your learning journey starts here.</p></div>
+    <p class="muted">Progress is stored in this browser on this device. Clearing browser data may erase it. This prototype does not yet sync progress between devices.</p>
+    <button class="secondary" onclick="resetProgress()">Reset local progress</button>
+  </section>
+  <footer>CEFR AI Academy · Japanese starter course</footer>
+</main>
+<nav>
+  <button class="active" data-page="home" onclick="show('home')">🏠<br>Home</button>
+  <button data-page="kana" onclick="show('kana')">あ<br>Kana</button>
+  <button data-page="lessons" onclick="show('lessons')">📚<br>Lessons</button>
+  <button data-page="quiz" onclick="startQuiz()">📝<br>Quiz</button>
+  <button data-page="profile" onclick="show('profile')">👤<br>Profile</button>
+</nav>
+<script>
+const lessons=[
+ {title:"Greetings",desc:"Say hello and thank you.",body:`<h3>Useful phrases</h3><p><b>こんにちは (konnichiwa)</b> — Salom / Xayrli kun</p><p><b>おはよう (ohayou)</b> — Xayrli tong (norasmiy)</p><p><b>ありがとうございます (arigatou gozaimasu)</b> — Katta rahmat</p><p><b>さようなら (sayounara)</b> — Xayr</p><p class="muted">Tip: use ありがとうございます for a polite “thank you”.</p>`},
+ {title:"Introduce yourself",desc:"Share your name politely.",body:`<h3>Simple introduction</h3><p><b>わたしは ___ です。</b></p><p>Watashi wa ___ desu.</p><p>Men ___man.</p><p><b>はじめまして。</b> (Hajimemashite.) — Tanishganimdan xursandman.</p><p><b>よろしくおねがいします。</b> — Tanishuvda ishlatiladigan muloyim ibora.</p>`},
+ {title:"Numbers 1–5",desc:"Count from one to five.",body:`<h3>Numbers</h3><p><b>1 — いち (ichi)</b></p><p><b>2 — に (ni)</b></p><p><b>3 — さん (san)</b></p><p><b>4 — よん (yon)</b></p><p><b>5 — ご (go)</b></p><p class="muted">Japanese numbers can have different readings in some situations. These are useful beginner forms.</p>`},
+ {title:"Hiragana vowels",desc:"Start with あ い う え お.",body:`<h3>The five vowel characters</h3><p><b>あ — a</b></p><p><b>い — i</b></p><p><b>う — u</b></p><p><b>え — e</b></p><p><b>お — o</b></p><p class="muted">Tap each character in the Kana tab to practise hearing it.</p>`}
+];
+const kana=[["あ","a"],["い","i"],["う","u"],["え","e"],["お","o"],["か","ka"],["き","ki"],["く","ku"],["け","ke"],["こ","ko"],["さ","sa"],["し","shi"],["す","su"],["せ","se"],["そ","so"],["た","ta"],["ち","chi"],["つ","tsu"],["て","te"],["と","to"],["な","na"],["に","ni"],["ぬ","nu"],["ね","ne"],["の","no"],["は","ha"],["ひ","hi"],["ふ","fu"],["へ","he"],["ほ","ho"],["ま","ma"],["み","mi"],["む","mu"],["め","me"],["も","mo"],["や","ya"],["ゆ","yu"],["よ","yo"],["ら","ra"],["り","ri"],["る","ru"],["れ","re"],["ろ","ro"],["わ","wa"],["を","o/wo"],["ん","n"]];
+const questions=[
+ {q:"What does こんにちは (konnichiwa) usually mean?",a:["Goodbye","Hello / good afternoon","Thank you"],c:1,e:"こんにちは is a common greeting, often used during the day."},
+ {q:"How do you read あ?",a:["a","i","o"],c:0,e:"あ is read as 'a'."},
+ {q:"What does ありがとう (arigatou) mean?",a:["Sorry","Thank you","Good morning"],c:1,e:"ありがとう means 'thank you' in a casual form."},
+ {q:"What is the Japanese character for 'i'?",a:["え","い","う"],c:1,e:"い is read as 'i'."},
+ {q:"What does わたし (watashi) mean?",a:["I / me","You","Friend"],c:0,e:"わたし means 'I' or 'me'."}
+];
+let state;try{state=JSON.parse(localStorage.getItem("japaneseAcademy")||"{}")}catch(e){state={}}
+state.xp=Number(state.xp)||0;state.done=Array.isArray(state.done)?state.done:[];state.sessionXP=Number(state.sessionXP)||0;
+let currentLesson=0,qi=0,score=0,locked=false;
+function save(){try{localStorage.setItem("japaneseAcademy",JSON.stringify(state))}catch(e){}renderStats()}
+function renderStats(){let rank=state.xp>=300?"Explorer 🚀":state.xp>=100?"Learner 🌿":"Newbie 🌱";document.getElementById("xp").textContent=state.xp+" ⭐";document.getElementById("rank").textContent=rank;document.getElementById("completed").textContent=state.done.length+"/4";document.getElementById("dailyBar").style.width=Math.min(100,state.sessionXP/30*100)+"%";document.getElementById("dailyText").textContent=state.sessionXP+" / 30 XP earned in this session";document.getElementById("profileXP").textContent=state.xp+" XP";document.getElementById("profileRank").textContent=rank;document.getElementById("profileBar").style.width=Math.min(100,state.xp/3)+"%";document.getElementById("achievement").textContent=state.done.length===4?"🏅 All starter lessons completed!":state.xp>=50?"⭐ Great start! Keep practising.":"🌱 Your learning journey starts here."}
+function show(id){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="kana")renderKana();if(id==="lessons")renderLessons();renderStats();window.scrollTo(0,0)}
+function renderKana(){document.getElementById("kanaGrid").innerHTML=kana.map(([ch,rom])=>`<button class="kana" onclick="speakKana('${ch}')"><strong>${ch}</strong><small>${rom}</small></button>`).join("")}
+function speakKana(ch){if("speechSynthesis"in window){let u=new SpeechSynthesisUtterance(ch);u.lang="ja-JP";speechSynthesis.speak(u)}else alert("Speech playback is not supported in this browser.")}
+function renderLessons(){document.getElementById("lessonList").innerHTML=lessons.map((l,i)=>`<div class="card row"><div class="emoji">${state.done.includes(i)?"✅":"📘"}</div><div class="grow"><b>${l.title}</b><p class="muted">${l.desc}</p></div><button onclick="openLesson(${i})">Open</button></div>`).join("")}
+function openLesson(i){currentLesson=i;document.getElementById("lessonTitle").textContent=lessons[i].title;document.getElementById("lessonBody").innerHTML=lessons[i].body;document.getElementById("lessonMessage").textContent=state.done.includes(i)?"✓ Completed":"";document.getElementById("completeBtn").disabled=state.done.includes(i);show("lesson")}
+function completeLesson(){if(state.done.includes(currentLesson))return;state.done.push(currentLesson);state.xp+=15;state.sessionXP+=15;save();document.getElementById("lessonMessage").textContent="よくできました！ Great job! +15 XP";document.getElementById("completeBtn").disabled=true}
+function startQuiz(){qi=0;score=0;locked=false;show("quiz");renderQuestion()}
+function renderQuestion(){locked=false;let q=questions[qi];document.getElementById("qCount").textContent=`Question ${qi+1} of ${questions.length}`;document.getElementById("question").textContent=q.q;document.getElementById("feedback").textContent="";document.getElementById("nextBtn").classList.add("hidden");let box=document.getElementById("answers");box.innerHTML="";q.a.forEach((a,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=a;b.onclick=()=>answer(i);box.appendChild(b)})}
+function answer(i){if(locked)return;locked=true;let q=questions[qi];document.querySelectorAll("#answers button").forEach(b=>b.disabled=true);if(i===q.c){score++;state.xp+=10;state.sessionXP+=10;document.getElementById("feedback").textContent="✅ Correct! +10 XP. "+q.e}else document.getElementById("feedback").textContent="❌ Not quite. "+q.e;save();document.getElementById("nextBtn").classList.remove("hidden");document.getElementById("nextBtn").textContent=qi===questions.length-1?"See results →":"Next →"}
+function nextQuestion(){if(!locked)return;qi++;if(qi<questions.length)renderQuestion();else{document.getElementById("qCount").textContent="Quiz completed";document.getElementById("question").textContent=`Your score: ${score}/${questions.length}`;document.getElementById("answers").innerHTML="<p>Continue practising to remember more Japanese.</p>";document.getElementById("feedback").textContent=`You earned ${score*10} XP in this quiz.`;document.getElementById("nextBtn").classList.add("hidden");let b=document.createElement("button");b.textContent="Try again";b.onclick=startQuiz;document.getElementById("answers").appendChild(b)}}
+function resetProgress(){if(confirm("Reset progress saved on this device?")){state={xp:0,done:[],sessionXP:0};save();show("profile")}}
+if("serviceWorker"in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+renderStats();renderKana();renderLessons();
+</script>
+</body>
+</html>
